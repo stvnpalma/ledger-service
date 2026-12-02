@@ -1,17 +1,14 @@
-// import * as cdk from 'aws-cdk-lib/core';
-// import { Template } from 'aws-cdk-lib/assertions';
-// import * as LedgerService from '../lib/ledger-service-stack';
+import { App } from 'aws-cdk-lib';
+import { Template } from 'aws-cdk-lib/assertions';
+import { LedgerStack } from '../../../lib/ledger-stack';
 
-// example test. To run these tests, uncomment this file along with the
-// example resource in lib/ledger-service-stack.ts
-test('SQS Queue Created', () => {
-  //   const app = new cdk.App();
-  //     // WHEN
-  //   const stack = new LedgerService.LedgerServiceStack(app, 'MyTestStack');
-  //     // THEN
-  //   const template = Template.fromStack(stack);
+describe('LedgerStack', () => {
+  it('synthesizes with the given stage', () => {
+    const app = new App();
+    const stack = new LedgerStack(app, 'LedgerService-dev', { stage: 'dev' });
+    const template = Template.fromStack(stack);
 
-  //   template.hasResourceProperties('AWS::SQS::Queue', {
-  //     VisibilityTimeout: 300
-  //   });
+    expect(stack.stackName).toBe('LedgerService-dev');
+    expect(template.toJSON()).not.toHaveProperty('Resources');
+  });
 });
